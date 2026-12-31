@@ -203,7 +203,7 @@ const TEXT={
  ps:"P.S. I packed three wishes for you. You'll have to light them.",
  wishes:["Peace in your heart, every single day","Success in everything you dream of","A hundred reasons to laugh every week"],
  promises:["I'll choose you, every day","I'll hold your hand, always","I'll be your loudest cheer"],
- polaroids:[{caption:"More trips together",photo:""},{caption:"More late-night talks",photo:""},{caption:"More of your smile",photo:""}],
+ polaroids:[{caption:"More trips together",photo:"trips.jpg"},{caption:"More late-night talks",photo:"talks.jpg"},{caption:"More of your smile",photo:"smile.jpg"}],
  lines:["Every wish,","every promise,","every plan,","every little moment…"],
  lead:"…they all lead back to you.",
  final:["You are my 2027.","You are my love.","Walking into this year beside you is already the best part of it."]
@@ -320,6 +320,7 @@ const ART=[
 `<svg viewBox="0 0 200 250"><rect width="200" height="250" fill="#1d1650"/><g fill="#fff3cf"><circle cx="30" cy="34" r="1.500"/><circle cx="66" cy="60" r="1"/><circle cx="96" cy="26" r="1.600"/><circle cx="176" cy="96" r="1.400"/><circle cx="22" cy="98" r="1.200"/><circle cx="112" cy="84" r="1.200"/></g><path d="M160 30a26 26 0 1 0 14 44 22 22 0 0 1-14-44z" fill="#ffe59a"/><path d="M0 182H200V250H0Z" fill="#3b2380"/><rect y="176" width="200" height="8" fill="#6b45b5"/><g transform="translate(58 126)"><path d="M0 50Q-3 12 17 10 38 12 36 50Z" fill="#f0a63c"/><circle cx="18" cy="-3" r="13" fill="#120b36"/></g><g transform="translate(96 128)"><path d="M0 48Q0 12 18 10 38 12 37 48Z" fill="#e0567f"/><path d="M3 26Q-2-18 17-19 36-18 31 26Z" fill="#7a1f33"/></g><path d="M70 214h22v13q-11 9-22 0zM112 214h22v13q-11 9-22 0z" fill="#fff0cf"/><path d="M77 208q-4-6 0-11M119 208q-4-6 0-11" stroke="#fff0cf" stroke-width="2" fill="none" opacity=".7"/></svg>`,
 `<svg viewBox="0 0 200 250"><rect width="200" height="250" fill="#ff9fa8"/><circle cx="100" cy="128" r="104" fill="#ffc2a6"/><circle cx="100" cy="128" r="76" fill="#ffe0b0"/><path d="M100 196C28 146 26 96 52 78c22-14 42 0 48 20 6-20 26-34 48-20 26 18 24 68-48 118Z" fill="#e2405a"/><path d="M68 124q8-9 16 0M116 124q8-9 16 0" stroke="#5b1026" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M76 140q24 28 48 0Z" fill="#5b1026"/><path d="M82 142.500h36l-3 6H85z" fill="#fff"/><g fill="#fff6d8"><path d="M34 30l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM166 196l4 10 10 4-10 4-4 10-4-10-10-4 10-4zM164 28l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g></svg>`];
 
+TEXT.polaroids.forEach(p=>{if(p.photo){const i=new Image();i.src=p.photo;(window.keep=window.keep||[]).push(i)}});
 /* ---------- the story ---------- */
 function reset(){
  $$(".in").forEach(e=>e.classList.remove("in"));$$(".go").forEach(e=>e.classList.remove("go"));$$(".btn.on,.hint.on").forEach(e=>on(e,false));
