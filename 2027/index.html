@@ -203,7 +203,7 @@ const TEXT={
  ps:"P.S. I packed three wishes for you. You'll have to light them.",
  wishes:["Peace in your heart, every single day","Success in everything you dream of","A hundred reasons to laugh every week"],
  promises:["I'll choose you, every day","I'll hold your hand, always","I'll be your loudest cheer"],
- polaroids:[{caption:"More trips together",photo:"trips.jpg"},{caption:"More late-night talks",photo:"talks.jpg"},{caption:"More of your smile",photo:"smile.jpg"}],
+ polaroids:[{caption:"More trips together",photo:"trips.jpg?v=3"},{caption:"More late-night talks",photo:"talks.jpg?v=3"},{caption:"More of your smile",photo:"smile.jpg?v=3"}],
  lines:["Every wish,","every promise,","every plan,","every little moment…"],
  lead:"…they all lead back to you.",
  final:["You are my 2027.","You are my love.","Walking into this year beside you is already the best part of it."]
@@ -333,7 +333,9 @@ function reset(){
  $("#dawn").style.opacity=0;lanTarget=0;lay($("#helloP"),TEXT.hello);
 }
 async function story(){
- let s=await scene("hello");
+ let s;const jump=location.hash==="#photos"&&!story.done;story.done=true;
+ if(!jump){
+ s=await scene("hello");
  for(const e of $$(".fade",s)){show(e);await wait(650)}
  lanTarget=1;await write($("#helloP"),36);await next(s);
 
@@ -366,10 +368,11 @@ async function story(){
  fl.classList.replace("clink","rest");await wait(500);for(const e of $$(".fade",s)){show(e);await wait(800)}
  shell(W*.2,H*.13);await wait(500);shell(W*.8,H*.1);await wait(1200);await next(s);
 
+ }
  s=await scene("more");const car=$("#carrier");
  for(let i=0;i<3;i++){const p=TEXT.polaroids[i],el=document.createElement("button");el.className="plain pol";el.setAttribute("aria-label",p.caption);
   el.style.cssText=`--r:${[-3,2.5,-1.5][i]}deg;--x:${[-26,26,0][i]}px;--p:${[-9,9,-2][i]}deg`;
-  if(p.photo){const im=new Image();im.src=p.photo;im.alt=p.caption;el.append(im)}else el.innerHTML=ART[i];
+  if(p.photo){const im=new Image();im.src=p.photo;im.alt=p.caption;el.append(im);await Promise.race([im.decode().catch(()=>{el.replaceChild(new Range().createContextualFragment(ART[i]),im)}),wait(10000)])}else el.innerHTML=ART[i];
   const cap=document.createElement("span");cap.textContent=p.caption;el.append(cap);$("#pols").append(el);
   car.className="plain";car.offsetWidth;car.classList.add("up");await wait(1500);$(".hint",s).textContent="Tap the heart";on($(".hint",s));
   await tap(car);on($(".hint",s),false);chime([76,81,88]);const m=mid($(".tag",car));dust(m[0],m[1],40,110);
